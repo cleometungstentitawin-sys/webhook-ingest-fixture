@@ -1,0 +1,26 @@
+{
+  "name": "webhook-ingest-fixture",
+  "version": "0.1.0",
+  "description": "MIT OSS fixture: Node webhook ingestion with deliberately broken CI and HMAC wiring",
+  "main": "src/server.js",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "lint": "eslint .",
+    "test:unit": "node --test tests/unit/*.test.js",
+    "test:integration": "node --test tests/integration/*.test.js",
+    "test": "npm run lint && npm run test:unit && npm run test:integration"
+  },
+  "dependencies": {
+    "express": "^4.21.1",
+    "pg": "^8.13.1"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.15.0",
+    "eslint": "^9.15.0",
+    "supertest": "^7.0.0"
+  }
+}
