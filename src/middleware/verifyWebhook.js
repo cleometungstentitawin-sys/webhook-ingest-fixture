@@ -12,11 +12,12 @@ function verifyWebhook(req, res, next) {
   }
 
   const provided = signatureHeader.slice("sha256=".length);
-  const bodyString =
-    typeof req.body === "string" ? req.body : JSON.stringify(req.body || {});
+  const raw = Buffer.isBuffer(req.body)
+    ? req.body
+    : Buffer.from(String(req.body ?? ""), "utf8");
   const expected = crypto
     .createHmac("sha256", secret)
-    .update(bodyString)
+    .update(raw)
     .digest("hex");
 
   if (provided.length !== expected.length) {

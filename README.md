@@ -20,3 +20,5 @@ npm test
 | `WEBHOOK_SECRET` | HMAC key (synthetic only; not a production secret) |
 | `DATABASE_URL` | Postgres connection for persisting events |
 | `PORT` | HTTP port (default `3000`) |
+## Branch
+CI and webhook fixes on this branch.
