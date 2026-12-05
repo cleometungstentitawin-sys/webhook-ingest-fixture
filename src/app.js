@@ -9,21 +9,18 @@ function createApp() {
     res.json({ ok: true });
   });
 
-  app.post(
-    "/webhooks/github",
-    express.raw({ type: "application/json" }),
-    verifyWebhook,
-    async (req, res) => {
-      try {
-        const payload = JSON.parse(req.body.toString("utf8"));
-        await insertEvent(payload.action || "unknown", payload);
-        res.status(202).json({ accepted: true });
-      } catch (err) {
-        console.error(err);
-        res.status(500).json({ error: "storage_failed" });
-      }
+  app.use(express.json());
+  app.use("/webhooks", verifyWebhook);
+
+  app.post("/webhooks/github", async (req, res) => {
+    try {
+      await insertEvent(req.body.action || "unknown", req.body);
+      res.status(202).json({ accepted: true });
+    } catch (err) {
+      console.error(err);
+      res.status(500).json({ error: "storage_failed" });
     }
-  );
+  });
 
   return app;
 }
