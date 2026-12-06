@@ -16,7 +16,7 @@ function verifyWebhook(req, res, next) {
     typeof req.body === "string" ? req.body : JSON.stringify(req.body || {});
   const expected = crypto
     .createHmac("sha256", secret)
-    .update(req.rawBody || bodyString)
+    .update(bodyString)
     .digest("hex");
 
   if (provided.length !== expected.length) {
