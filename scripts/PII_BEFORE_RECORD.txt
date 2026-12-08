@@ -1,0 +1,49 @@
+PII checklist — do this yourself before TaskRecorder (yn5e21d0)
+==============================================================
+
+GitHub (highest risk)
+- Chrome: sign out of personal GitHub; sign in only to org / mercor.expert.
+- Never open github.com/*personal-username* during recording.
+- Push only via org HTTPS (not SSH — SSH may show personal account and deny access):
+  git remote set-url expert https://github.com/cleometungstentitawin-sys/webhook-ingest-fixture.git
+  git push expert fix/webhook-ci-take8
+  Or: git pe   (uses gh token for cleometungstentitawin-sys)
+  Confirm: gh auth status  → Active account = cleometungstentitawin-sys
+- Do not run: git push origin  (origin may point at a personal fork).
+- Optional: git remote rename origin origin-personal  so you cannot push by mistake.
+
+Git identity for this repo only (neutral author on commits)
+  cd <repo>
+  git config user.name "webhook-fixture-maintainer"
+  git config user.email "maintainer@example.com"
+  git log -1 --format='%an %ae'   # confirm before push
+
+Mac / Finder / Terminal
+- System Settings → General → About → rename Computer Name if it contains your real name.
+- System Settings → Users — account display name should not be your full legal name on screen.
+- Hide Finder sidebar Recents; close windows that show ~/Downloads with personal filenames.
+- Terminal prompt: if it shows user@machine, use a neutral hostname or record with VS Code integrated terminal only after checking prompt text.
+- macOS Open / Save dialogs ALWAYS list your home folder by account short name (e.g. namanjain).
+  You cannot rename that without a separate macOS user account.
+  Fixes that work for recording:
+  1. Run: ./scripts/setup-neutral-workspace-path.sh
+     Then open ONLY:  code /usr/local/studio/webhook-fixture
+     Window title and paths show /usr/local/studio/... not /Users/namanjain/...
+  2. Code → File → Open Recent → Clear Recently Opened
+     (Welcome screen must not show ~/code or paths under your home on camera.)
+  3. During recording: do NOT use File → Open or Open Folder picker.
+     Use already-open workspace, Explorer, or Cmd+P to open files by name.
+  4. Best long-term: second macOS user "studio" with home /Users/studio for Dawn recordings.
+
+Audio
+- Do not say your full name, email, or personal GitHub handle.
+
+After dry run / before record
+  ./scripts/sync-deliverable-inputs.sh
+  git push expert fix/webhook-ci-take8 --force-with-lease   # only when rewinding to broken baseline
+
+Dry run on real Actions (optional rehearsal)
+  ./scripts/dry-run-take8.sh
+  (pushes fix commits, waits for green CI, resets branch to broken baseline)
+
+Recording runbook: scripts/RECORDING_TAKE8.txt

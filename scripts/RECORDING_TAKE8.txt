@@ -2,13 +2,13 @@ yn5e21d0 — final recording (take 8) — read before TaskRecorder
 ============================================================
 
 PII (before Record)
-- Chrome: signed in as mercor.expert (or org bot), NOT namanjain2202
+- Chrome: org account only (mercor.expert / project org). Sign out of personal GitHub.
 - URL bar only: github.com/cleometungstentitawin-sys/webhook-ingest-fixture
-- Quit GitHub Desktop if it shows personal account
-- No full name in Finder paths, Mac username, or computer name on screen
+- Quit GitHub Desktop; use git push to remote "expert" only (never personal fork remote).
+- See scripts/PII_BEFORE_RECORD.txt for Mac username / path visibility.
 
 Off-camera prep (same day, before Record)
-  cd /Users/namanjain/code/dawn-webhook-fixture
+  cd "$(git rev-parse --show-toplevel)"   # repo root — avoid typing home path on mic
   ./scripts/prepare-take5-recording.sh fix/webhook-ci-take8
   git push -u origin fix/webhook-ci-take8
   Open PR #1 (or new PR) on org repo — baseline run should FAIL integration (postgres unhealthy)
