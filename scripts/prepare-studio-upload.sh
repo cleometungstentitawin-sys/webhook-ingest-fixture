@@ -9,7 +9,11 @@ DEST="$HOME/Downloads/yn5e21d0-take${TAKE}-STUDIO-UPLOAD"
 TR_ROOT="$HOME/Library/Application Support/TaskRecorder/recordings"
 
 cd "$ROOT"
-"$ROOT/scripts/copy-deliverable-finals.sh"
+if [[ "${AFTER_RECORDING:-}" == "1" ]]; then
+  "$ROOT/scripts/copy-deliverable-finals.sh"
+else
+  echo "Tip: AFTER_RECORDING=1 $0 $TAKE <id> copies live repo into final output * after you record."
+fi
 (cd deliverables && zip -qr "$ROOT/Deliverables.zip" input\ 1.yml input\ 2.js input\ 3.js input\ 4.js \
   final\ output\ 1.yml final\ output\ 2.js final\ output\ 3.js final\ output\ 4.js final\ output\ 5.js)
 

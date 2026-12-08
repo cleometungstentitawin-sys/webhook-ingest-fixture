@@ -1,0 +1,9 @@
+Paste into Studio "Expertise and judgment" after take 8 (edit if your calls differ slightly):
+
+Expertise needed: Triaging GitHub Actions when lint/unit pass but integration fails, separating Postgres service health from webhook HMAC mismatches, and fixing Express middleware order so verification uses the raw body bytes partners signed—not JSON.stringify(req.body).
+
+1. I treated the first integration failure as postgres health (pg_isready on 5433 vs listening 5432), not signature crypto, because the job never reached HTTP tests until the service was healthy.
+
+2. After CI was green through container startup, I used the integration log 401 to drive a byte-level comparison: wire HMAC vs re-stringify HMAC, then captured req.rawBody in express.json verify and changed verifyWebhook to HMAC only that buffer—no req.body fallback.
+
+3. I kept signPayload signing the on-wire UTF-8 string and added integration coverage (tampered signature + stable key order) instead of disabling verification or widening Actions permissions to force green.

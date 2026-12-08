@@ -1,0 +1,84 @@
+yn5e21d0 — final recording (take 8) — read before TaskRecorder
+============================================================
+
+PII (before Record)
+- Chrome: signed in as mercor.expert (or org bot), NOT namanjain2202
+- URL bar only: github.com/cleometungstentitawin-sys/webhook-ingest-fixture
+- Quit GitHub Desktop if it shows personal account
+- No full name in Finder paths, Mac username, or computer name on screen
+
+Off-camera prep (same day, before Record)
+  cd /Users/namanjain/code/dawn-webhook-fixture
+  ./scripts/prepare-take5-recording.sh fix/webhook-ci-take8
+  git push -u origin fix/webhook-ci-take8
+  Open PR #1 (or new PR) on org repo — baseline run should FAIL integration (postgres unhealthy)
+
+OPENING (≤2 min)
+- Show Goal notes (Task description.docx)
+- Say: goal, starting inputs 1–4, plan phases, how you will verify green Checks
+
+PHASE 1 — GitHub Actions triage (~8–12 min)  [MAIN APP]
+Where: Chrome → org repo → Pull requests → your PR → tab Checks → failed ci run
+- Left sidebar: click job lint → say green, not root cause
+- Click job unit → say green, not root cause
+- Click job integration → expand Initialize containers / postgres
+  WHY: health cmd uses pg_isready -p 5433 but container listens on 5432 → service never healthy
+  SAY this is infra, not HMAC yet — first red is not always the bug you fix in app code
+- Note: integration may not reach test step on this run
+
+PHASE 2 — CI workflow rewrite — commit 1 (~10 min)  [VS Code + Terminal]
+Where: Dock → Visual Studio Code → Explorer → .github/workflows/ci.yml
+Edit ON CAMERA (match deliverables/final output 1.yml):
+  1. After permissions, add concurrency group + cancel-in-progress (narrate blast radius)
+  2. postgres health-cmd: 5433 → 5432
+  3. integration env: add NODE_ENV: test
+  4. Name the integration test step (signed webhook HTTP path)
+Where: Terminal (panel or new window from Dock)
+  git status
+  git add .github/workflows/ci.yml
+  git commit -m "ci: fix postgres health, concurrency, and integration env"
+  git push origin fix/webhook-ci-take8
+Back to Chrome Checks → newest run → integration → postgres healthy → Run npm run test:integration
+  Expand step → Command+F in log: 401 or invalid_signature or AssertionError
+  SAY: infra is fixed; now auth fails — expected 202, got 401
+
+PHASE 3 — Byte-level repro (~8 min)  [VS Code + Terminal]
+Where: VS Code → src/middleware/verifyWebhook.js — show sorted-key JSON.stringify (canonical), NOT wire bytes
+Where: VS Code → src/app.js — show express.json() with NO verify hook
+Terminal — paste and narrate (scripts/byte-hmac-demo.sh):
+  ./scripts/byte-hmac-demo.sh
+  SAY: signer HMAC ≠ re-stringify HMAC when key order differs
+
+Where: Terminal
+  export WEBHOOK_SECRET=synthetic-fixture-secret-for-ci-only
+  export DATABASE_URL=postgres://postgres:postgres@127.0.0.1:5432/webhooks
+  npm run test:integration
+  (needs local Postgres; if unavailable, narrate you rely on CI log from Phase 2)
+
+PHASE 4 — Application fix — commit 2 (~12 min)  [VS Code + Terminal]
+Edit ON CAMERA:
+  app.js — express.json verify callback: req.rawBody = buf (Buffer, not string)
+  verifyWebhook.js — HMAC ONLY req.rawBody; NO req.body fallback; 500 if rawBody missing
+  tests/helpers/signWebhook.js — HMAC Buffer.from(body,'utf8'); add wire-byte comment
+  tests/integration/webhook.test.js — key-order test + tampered signature test
+Judgment ON MIC: signPayload already signs wire bytes; middleware was re-hashing parsed JSON — fix verify + capture rawBody; tighten tests instead of disabling verification in CI.
+
+Terminal:
+  git add src/app.js src/middleware/verifyWebhook.js tests/
+  git commit -m "fix: HMAC raw request body; expand integration coverage"
+  git push origin fix/webhook-ci-take8
+
+PHASE 5 — Verify green (~5 min)  [GitHub Actions]
+Checks tab → wait → all jobs green → say required check mergeable
+VS Code: scroll verifyWebhook to .update(payload) on rawBody only — must match narration
+
+EPILOGUE (≤4 min, before TaskRecorder)
+- How verified: green Checks + middleware line
+- Key decisions: infra vs 401; raw bytes vs re-stringify; kept verification strict in CI
+- Expert tip: always diff signer bytes vs server bytes when integration 401 but unit passes
+
+AFTER RECORD (off camera)
+  ./scripts/copy-deliverable-finals.sh
+  ./scripts/prepare-studio-upload.sh 8 <recording_id>
+  diff deliverables/input\ 3.js deliverables/final\ output\ 3.js  # must differ
+  Expertise field: NO req.body fallback language

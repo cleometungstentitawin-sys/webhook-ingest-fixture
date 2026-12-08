@@ -4,7 +4,7 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$ROOT"
 
-BRANCH="${1:-fix/webhook-ci-take5}"
+BRANCH="${1:-fix/webhook-ci-take8}"
 
 git config user.name "webhook-fixture-maintainer"
 git config user.email "maintainer@example.com"
@@ -29,3 +29,5 @@ echo "Where to show 401 ON CAMERA (after you push CI-only fix, before webhook fi
 echo "  PR → Checks → newest 'ci' run → job integration"
 echo "  → expand step 'Run npm run test:integration' → search log for 401 / AssertionError"
 echo "  (First baseline run usually never reaches this step.)"
+echo ""
+echo "Full runbook: scripts/RECORDING_TAKE8.txt"

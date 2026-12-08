@@ -20,8 +20,10 @@ npm test
 | `WEBHOOK_SECRET` | HMAC key (synthetic only; not a production secret) |
 | `DATABASE_URL` | Postgres connection for persisting events |
 | `PORT` | HTTP port (default `3000`) |
+
 ## Recording (Mercor Studio yn5e21d0)
 
-- **PR:** https://github.com/namanjain2202/webhook-ingest-fixture/pull/3  
-- Reset failing baseline: `./scripts/prepare-take5-recording.sh fix/webhook-ci-take5` then push  
-- **Where to show 401 in Actions after the CI-only fix:** [docs/studio-recording-401.md](docs/studio-recording-401.md)
+- **Repo:** https://github.com/cleometungstentitawin-sys/webhook-ingest-fixture  
+- **Prep:** `./scripts/prepare-take5-recording.sh fix/webhook-ci-take8` then push (org remote only)  
+- **Runbook:** `scripts/RECORDING_TAKE8.txt`  
+- **401 in Actions (after CI-only commit):** `docs/studio-recording-401.md`
