@@ -5,9 +5,9 @@ GitHub (highest risk)
 - Chrome: sign out of personal GitHub; sign in only to org / mercor.expert.
 - Never open github.com/*personal-username* during recording.
 - Push only via org HTTPS (not SSH — SSH may show personal account and deny access):
-  git remote set-url expert https://github.com/cleometungstentitawin-sys/webhook-ingest-fixture.git
-  git push expert fix/webhook-ci-take8
-  Or: git pe   (uses gh token for cleometungstentitawin-sys)
+  ./scripts/git-push-org.sh
+  Or: git pe
+  Do NOT use plain git push expert if remote is SSH (shows namanjainCLH / permission denied).
   Confirm: gh auth status  → Active account = cleometungstentitawin-sys
 - Do not run: git push origin  (origin may point at a personal fork).
 - Optional: git remote rename origin origin-personal  so you cannot push by mistake.

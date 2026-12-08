@@ -33,7 +33,7 @@ git rev-parse HEAD > "$MARKER"
 echo "Baseline SHA: $(cat "$MARKER")"
 
 echo "=== 3/7 Push broken baseline (PR should show failing integration) ==="
-git push -u "$REMOTE" "$BRANCH" --force-with-lease
+"$ROOT/scripts/git-push-org.sh" --force-with-lease
 
 echo "=== 4/7 Commit 1 — CI workflow only (matches recording phase 2) ==="
 cp "$D/final output 1.yml" "$ROOT/.github/workflows/ci.yml"
@@ -49,7 +49,7 @@ git add src/ tests/
 git commit -m "fix: HMAC raw request body; expand integration coverage"
 
 echo "=== 6/7 Push fix commits and wait for Actions (real env) ==="
-git push "$REMOTE" "$BRANCH"
+"$ROOT/scripts/git-push-org.sh"
 echo ""
 echo "Watch CI: https://github.com/cleometungstentitawin-sys/webhook-ingest-fixture/actions"
 if command -v gh &>/dev/null; then
@@ -69,7 +69,7 @@ BASELINE_SHA="$(cat "$MARKER")"
 echo "=== 7/7 Revert local + remote to broken baseline $BASELINE_SHA ==="
 git reset --hard "$BASELINE_SHA"
 "$ROOT/scripts/sync-deliverable-inputs.sh"
-git push "$REMOTE" "$BRANCH" --force-with-lease
+"$ROOT/scripts/git-push-org.sh" --force-with-lease
 
 echo ""
 echo "Done. Branch $BRANCH is back to BROKEN state for TaskRecorder."

@@ -10,7 +10,7 @@ PII (before Record)
 Off-camera prep (same day, before Record)
   cd "$(git rev-parse --show-toplevel)"   # repo root — avoid typing home path on mic
   ./scripts/prepare-take5-recording.sh fix/webhook-ci-take8
-  git push -u origin fix/webhook-ci-take8
+  ./scripts/git-push-org.sh
   Open PR #1 (or new PR) on org repo — baseline run should FAIL integration (postgres unhealthy)
 
 OPENING (≤2 min)
@@ -37,7 +37,7 @@ Where: Terminal (panel or new window from Dock)
   git status
   git add .github/workflows/ci.yml
   git commit -m "ci: fix postgres health, concurrency, and integration env"
-  git push origin fix/webhook-ci-take8
+  ./scripts/git-push-org.sh
 Back to Chrome Checks → newest run → integration → postgres healthy → Run npm run test:integration
   Expand step → Command+F in log: 401 or invalid_signature or AssertionError
   SAY: infra is fixed; now auth fails — expected 202, got 401
@@ -66,7 +66,7 @@ Judgment ON MIC: signPayload already signs wire bytes; middleware was re-hashing
 Terminal:
   git add src/app.js src/middleware/verifyWebhook.js tests/
   git commit -m "fix: HMAC raw request body; expand integration coverage"
-  git push origin fix/webhook-ci-take8
+  ./scripts/git-push-org.sh
 
 PHASE 5 — Verify green (~5 min)  [GitHub Actions]
 Checks tab → wait → all jobs green → say required check mergeable
