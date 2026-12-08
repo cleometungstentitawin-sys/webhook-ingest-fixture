@@ -1,0 +1,38 @@
+Open this project in Visual Studio Code (neutral name on screen)
+================================================================
+
+Project folder name you will see:  webhook-fixture
+Full path (no personal name):     /usr/local/studio/webhook-fixture
+
+ONE-TIME — before recording
+1. Open Visual Studio Code (Applications).
+2. File → Open Recent → Clear Recently Opened.
+3. File → Open Folder…
+4. Press  Cmd+Shift+G  (Go to Folder).
+5. Paste exactly:
+
+   /usr/local/studio/webhook-fixture
+
+6. Click Open.
+7. Confirm the window title shows  webhook-fixture  — not your home folder name.
+
+Every day after reboot (if /usr/local was set up once)
+- Same steps 3–6, OR Terminal:
+
+   export PS1="webhook %~ %# "
+   open -a "Visual Studio Code" /usr/local/studio/webhook-fixture
+
+While recording
+- Do not click your home folder (namanjain) in the sidebar.
+- Do not use Open again; use Explorer (left) and Cmd+P for files.
+
+If /usr/local/studio/webhook-fixture is missing
+   sudo mkdir -p /usr/local/studio
+   sudo chown "$(whoami)" /usr/local/studio
+   ln -sfn /Users/namanjain/code/dawn-webhook-fixture /usr/local/studio/webhook-fixture
+
+Git push (deploy key — not your personal GitHub account)
+   ssh -T git@github-cleo
+   git push expert fix/webhook-ci-take8
+
+Deploy key lives on the REPO (Settings → Deploy keys → dawn-recording-mac), not under your user SSH keys.
