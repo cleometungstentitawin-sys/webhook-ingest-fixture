@@ -8,6 +8,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ci
+  cancel-in-progress: true
+
 jobs:
   lint:
     runs-on: ubuntu-latest
@@ -44,11 +48,12 @@ jobs:
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U postgres -p 5433"
+          --health-cmd "pg_isready -U postgres -p 5432"
           --health-interval 5s
           --health-timeout 3s
           --health-retries  10
     env:
+      NODE_ENV: test
       WEBHOOK_SECRET: synthetic-fixture-secret-for-ci-only
       DATABASE_URL: postgres://postgres:postgres@localhost:5432/webhooks
     steps:
@@ -58,4 +63,5 @@ jobs:
           node-version: "20"
           cache: npm
       - run: npm ci
-      - run: npm run test:integration
+      - name: Run integration tests (signed webhook HTTP path)
+        run: npm run test:integration
