@@ -44,10 +44,10 @@ jobs:
         ports:
           - 5432:5432
         options: >-
-          --health-cmd "pg_isready -U postgres -p 5432"
+          --health-cmd "pg_isready -U postgres -p 5433"
           --health-interval 5s
           --health-timeout 3s
-          --health-retries 10
+          --health-retries  10
     env:
       WEBHOOK_SECRET: synthetic-fixture-secret-for-ci-only
       DATABASE_URL: postgres://postgres:postgres@localhost:5432/webhooks

@@ -17,7 +17,7 @@ describe("POST /webhooks/github", () => {
   });
 
   it("accepts a partner-signed delivery", async () => {
-    const payload = { action: "opened", number: 1 };
+    const payload = { number: 1, action: "opened" };
     const { body, headers } = signPayload(
       payload,
       process.env.WEBHOOK_SECRET
