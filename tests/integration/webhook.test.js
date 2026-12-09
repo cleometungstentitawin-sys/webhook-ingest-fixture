@@ -41,11 +41,8 @@ describe("POST /webhooks/github", () => {
 
     const tamperedBody = {
       ...headers,
-      "X-Hub-Signature-256": headers["X-Hub-Signature-256"].replace(
-        /[0-9a-f]/,
-        "0"
-      ),
-    }
+      "X-Hub-Signature-256": "sha256=0000000000000000000000000000000000000000000000000000000000000000"};
+      
     const res = await request(app)
       .post("/webhooks/github")
       .set(tamperedBody)
