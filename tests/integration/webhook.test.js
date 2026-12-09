@@ -16,7 +16,7 @@ describe("POST /webhooks/github", () => {
     app = await prepareApp();
   });
 
-  it("accepts a partner-signed delivery", async () => {
+  it("accepts a partner-signed delivery with stable key order on the wire", async () => {
     const payload = { number: 1, action: "opened" };
     const { body, headers } = signPayload(
       payload,
@@ -30,5 +30,28 @@ describe("POST /webhooks/github", () => {
 
     assert.equal(res.status, 202);
     assert.equal(res.body.accepted, true);
+  });
+
+  it("rejects a delivery when the signature does not match the wire body", async () => {
+    const payload = { action: "closed", number: 99 };
+    const { body, headers } = signPayload(
+      payload,
+      process.env.WEBHOOK_SECRET
+    );
+
+    const tamperedBody = {
+      ...headers,
+      "X-Hub-Signature-256": headers["X-Hub-Signature-256"].replace(
+        /[0-9a-f]/,
+        "0"
+      ),
+    }
+    const res = await request(app)
+      .post("/webhooks/github")
+      .set(tamperedBody)
+      .send(body);
+
+    assert.equal(res.status, 401);
+    assert.equal(res.body.error, "invalid_signature");
   });
 });

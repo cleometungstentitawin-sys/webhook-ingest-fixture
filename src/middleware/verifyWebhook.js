@@ -11,13 +11,22 @@ function verifyWebhook(req, res, next) {
     return res.status(401).json({ error: "missing_signature" });
   }
 
-  const provided = signatureHeader.slice("sha256=".length);
-  const keys = Object.keys(req.body || {}).sort();
-  const canonical = JSON.stringify(req.body || {}, keys);
+  const rawBody = req.rawBody;
+  if (rawBody === undefined) {
+    return res.status(500).json({
+      error: "misconfigured",
+      detail: "raw_body_required"
+    })
+  }
+
+  const provided = signatureHeader.slice("sha256=".length)
+  const payload = Buffer.isBuffer(rawBody)
+    ? rawBody
+    : Buffer.from(rawBody, "utf8");
   const expected = crypto
     .createHmac("sha256", secret)
-    .update(canonical)
-    .digest("hex");
+    .update(payload)
+    .digest("hex")
 
   if (provided.length !== expected.length) {
     return res.status(401).json({ error: "invalid_signature" });

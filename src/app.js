@@ -9,7 +9,12 @@ function createApp() {
     res.json({ ok: true });
   });
 
-  app.use(express.json());
+  app.use(express.json({
+    verify: (req, _res, buf) => {
+      req.rawBody = buf;
+    }
+  }
+  ));
   app.use("/webhooks", verifyWebhook);
 
   app.post("/webhooks/github", async (req, res) => {
